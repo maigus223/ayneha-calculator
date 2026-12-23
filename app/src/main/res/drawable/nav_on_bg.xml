@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onglet choisi : un trait orange en haut -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape><solid android:color="@color/ayneha_nav" /></shape></item>
+    <item android:gravity="top" android:height="3dp"><shape><solid android:color="@color/ayneha_orange" /></shape></item>
+</layer-list>

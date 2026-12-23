@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Page « Apprendre » : regarder un chiffre, les 10 chiffres mélangés, un quiz de 10 questions,
+     et un champ pour écrire un nombre en chiffres AYNEHA. Tout se lit de droite à gauche. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/nav_learn"
+            android:textColor="@color/ayneha_sable"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Carte 1 : « Regarde bien » -->
+        <LinearLayout
+            style="@style/Carte"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/learn_big_digit"
+                android:layout_width="110dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:fontFamily="@font/ayneha_pro"
+                android:includeFontPadding="false"
+                android:textColor="@color/ayneha_orange"
+                android:textSize="96sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/learn_look"
+                    android:textColor="@color/ayneha_sable"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:id="@+id/learn_dots"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:minHeight="16dp"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:id="@+id/learn_redraw"
+                    style="@style/BoutonLigne"
+                    android:text="@string/learn_redraw" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Les 10 chiffres AYNEHA, mélangés à chaque ouverture de la page -->
+        <GridLayout
+            android:id="@+id/learn_grid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:layoutDirection="rtl"
+            android:columnCount="5"
+            android:rowCount="2" />
+
+        <!-- Carte 2 : le quiz « Quel chiffre est-ce ? » -->
+        <LinearLayout
+            style="@style/Carte"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layoutDirection="rtl"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/quiz_question"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/quiz_question"
+                    android:textColor="@color/ayneha_sable"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/quiz_score"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/ayneha_orange"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/quiz_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layoutDirection="rtl"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/quiz_digit"
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:fontFamily="@font/ayneha_pro"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/ayneha_sable"
+                    android:textSize="54sp" />
+                <TextView android:id="@+id/quiz_choice_1" style="@style/ChoixQuiz" />
+                <TextView android:id="@+id/quiz_choice_2" style="@style/ChoixQuiz" />
+                <TextView android:id="@+id/quiz_choice_3" style="@style/ChoixQuiz" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/quiz_replay"
+                style="@style/BoutonLigne"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:text="@string/quiz_replay"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Carte 3 : écrire un nombre en chiffres AYNEHA -->
+        <LinearLayout
+            style="@style/Carte"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:text="@string/write_title"
+                android:textColor="@color/ayneha_sable"
+                android:textSize="15sp" />
+
+            <EditText
+                android:id="@+id/write_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/champ_bg"
+                android:hint="@string/write_hint"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="15"
+                android:padding="10dp"
+                android:textColor="@color/ayneha_sable"
+                android:textColorHint="@color/ayneha_doux"
+                android:textSize="20sp" />
+
+            <HorizontalScrollView
+                android:id="@+id/write_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/champ_resultat_bg"
+                android:layoutDirection="ltr"
+                android:scrollbars="none">
+                <TextView
+                    android:id="@+id/write_result"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="right"
+                    android:fontFamily="@font/ayneha_pro"
+                    android:minHeight="52dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:gravity="center_vertical|right"
+                    android:textColor="@color/ayneha_orange"
+                    android:textSize="36sp" />
+            </HorizontalScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

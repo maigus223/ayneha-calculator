@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.AynehaCalculator" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="android:windowBackground">@color/white</item>
-        <item name="colorPrimary">@color/black</item>
-        <item name="colorPrimaryDark">@color/black</item>
-        <item name="colorAccent">@color/black</item>
-        <item name="android:statusBarColor">@color/white</item>
-        <item name="android:navigationBarColor">@color/white</item>
+    <style name="Theme.AynehaCalculator" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="android:windowBackground">@color/ayneha_nuit</item>
+        <item name="colorPrimary">@color/ayneha_orange</item>
+        <item name="colorPrimaryDark">@color/ayneha_nuit</item>
+        <item name="colorAccent">@color/ayneha_orange</item>
+        <item name="android:statusBarColor">@color/ayneha_nuit</item>
+        <item name="android:navigationBarColor">@color/ayneha_nav</item>
+        <!-- 1.4.1 : les touches gardent leurs propres couleurs (le thème ne les peint plus en orange) -->
+        <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
     </style>
 </resources>

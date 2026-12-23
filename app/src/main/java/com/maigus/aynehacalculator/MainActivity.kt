@@ -3,8 +3,8 @@
 
 package com.maigus.aynehacalculator
 
-import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.HorizontalScrollView
 import android.widget.TextView
@@ -57,7 +57,7 @@ class MainActivity : AppCompatActivity() {
         maj = MiseAJourUi(
             this,
             accent = ContextCompat.getColor(this, R.color.key_orange),
-            fond = ContextCompat.getColor(this, R.color.key_blue_dark),
+            fond = ContextCompat.getColor(this, R.color.ayneha_nuit),
             encre = ContextCompat.getColor(this, R.color.white),
             police = ResourcesCompat.getFont(this, R.font.ayneha_pro),
             zoneHaute = 0.35f
@@ -93,11 +93,65 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btn_eq).setOnClickListener { onEquals() }
 
-        findViewById<TextView>(R.id.btn_info).setOnClickListener {
-            startActivity(Intent(this, PrivacyActivity::class.java))
-        }
+        setupPages()
 
         refreshDisplay()
+    }
+
+    // --- Pages : Calculer, Apprendre, À propos (version 1.4.0) ---
+
+    private lateinit var pageCalc: View
+    private lateinit var pageLearn: View
+    private lateinit var pageAbout: View
+    private lateinit var appLabel: View
+    private lateinit var navs: List<TextView>
+    private var apprendre: ApprendrePage? = null
+    private var currentPage = 0
+
+    private fun setupPages() {
+        pageCalc = findViewById(R.id.page_calc)
+        pageLearn = findViewById(R.id.page_learn)
+        pageAbout = findViewById(R.id.page_about)
+        appLabel = findViewById(R.id.tv_app_label)
+        navs = listOf(findViewById(R.id.nav_calc), findViewById(R.id.nav_learn), findViewById(R.id.nav_about))
+        navs.forEachIndexed { i, tv -> tv.setOnClickListener { showPage(i) } }
+
+        findViewById<TextView>(R.id.about_version).text =
+            getString(R.string.about_version_format, BuildConfig.VERSION_NAME)
+        findViewById<TextView>(R.id.tv_version_date).text = getString(
+            R.string.privacy_version_format,
+            BuildConfig.VERSION_NAME,
+            getString(R.string.privacy_last_update)
+        )
+        showPage(0)
+    }
+
+    private fun showPage(i: Int) {
+        currentPage = i
+        pageCalc.visibility = if (i == 0) View.VISIBLE else View.GONE
+        appLabel.visibility = if (i == 0) View.VISIBLE else View.GONE
+        pageLearn.visibility = if (i == 1) View.VISIBLE else View.GONE
+        pageAbout.visibility = if (i == 2) View.VISIBLE else View.GONE
+        if (i == 1) {
+            if (apprendre == null) apprendre = ApprendrePage(this, pageLearn) else apprendre?.onShow()
+        }
+        navs.forEachIndexed { k, tv ->
+            val on = k == i
+            tv.setTextColor(ContextCompat.getColor(this, if (on) R.color.ayneha_orange else R.color.ayneha_doux))
+            tv.setTypeface(null, if (on) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
+            if (on) tv.setBackgroundResource(R.drawable.nav_on_bg) else tv.setBackgroundColor(ContextCompat.getColor(this, R.color.ayneha_nav))
+        }
+    }
+
+    /** Retour : revient d'abord à la page Calculer, puis ferme l'application. */
+    @Deprecated("Deprecated in Java")
+    @Suppress("DEPRECATION")
+    override fun onBackPressed() {
+        if (::navs.isInitialized && currentPage != 0) {
+            showPage(0)
+        } else {
+            super.onBackPressed()
+        }
     }
 
     private fun setupDigitButton(id: Int, digit: String) {
@@ -288,7 +342,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun dispatchTouchEvent(ev: android.view.MotionEvent): Boolean {
-        if (::maj.isInitialized) maj.surToucher(ev)
+        // Le geste de mise à jour (tirer vers le bas) ne marche que sur la page Calculer.
+        if (::maj.isInitialized && currentPage == 0) maj.surToucher(ev)
         return super.dispatchTouchEvent(ev)
     }
 

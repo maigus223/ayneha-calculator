@@ -1,16 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- AYNEHA CALC 1.4.0 : trois pages (Calculer, Apprendre, À propos) aux couleurs AYNEHA,
+     bleu nuit et orange. Une barre en bas passe d'une page à l'autre. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/ayneha_nuit">
 
 <LinearLayout
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layoutDirection="rtl"
     android:orientation="vertical"
-    android:background="@color/calc_bg"
     android:fitsSystemWindows="true">
 
+    <!-- Bande orange - sable - orange, comme sur le site ayneha.org -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="5dp"
+        android:orientation="horizontal">
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/ayneha_orange" />
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/ayneha_sable" />
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@color/ayneha_orange" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- ===== Page 1 : Calculer ===== -->
+        <LinearLayout
+            android:id="@+id/page_calc"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layoutDirection="rtl"
+            android:orientation="vertical">
     <!-- Zone d'affichage : occupe la majeure partie de l'écran, ancrée à droite (RTL) -->
     <LinearLayout
         android:layout_width="match_parent"
@@ -41,7 +64,7 @@
                 android:gravity="right"
                 android:minHeight="30dp"
                 android:maxLines="1"
-                android:textColor="#99000000"
+                android:textColor="@color/ayneha_doux"
                 android:textSize="24sp"
                 android:fontFamily="@font/ayneha_pro"
                 android:text="" />
@@ -66,7 +89,7 @@
                 android:gravity="right"
                 android:minHeight="30dp"
                 android:maxLines="1"
-                android:textColor="#99000000"
+                android:textColor="@color/ayneha_doux"
                 android:textSize="24sp"
                 android:fontFamily="@font/ayneha_pro"
                 android:text="" />
@@ -147,25 +170,42 @@
         </LinearLayout>
 
     </LinearLayout>
+        </LinearLayout>
 
+        <!-- ===== Page 2 : Apprendre ===== -->
+        <include
+            android:id="@+id/page_learn"
+            layout="@layout/page_apprendre"
+            android:visibility="gone" />
+
+        <!-- ===== Page 3 : À propos ===== -->
+        <include
+            android:id="@+id/page_about"
+            layout="@layout/page_apropos"
+            android:visibility="gone" />
+
+        <!-- Nom de l'application, discret, en haut à gauche de la page Calculer -->
+        <TextView
+            android:id="@+id/tv_app_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|left"
+            android:layout_margin="16dp"
+            android:text="@string/app_name"
+            android:textColor="@color/ayneha_doux"
+            android:textSize="12sp" />
+    </FrameLayout>
+
+    <!-- Barre de navigation : Calculer | Apprendre | À propos -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:background="@color/ayneha_nav"
+        android:orientation="horizontal">
+        <TextView android:id="@+id/nav_calc" style="@style/NavItem" android:text="@string/nav_calc" />
+        <TextView android:id="@+id/nav_learn" style="@style/NavItem" android:text="@string/nav_learn" />
+        <TextView android:id="@+id/nav_about" style="@style/NavItem" android:text="@string/nav_about" />
+    </LinearLayout>
 </LinearLayout>
-
-    <!-- Bouton Confidentialité : petit "i" discret, coin haut-gauche, hors du flux
-         de la disposition RTL pour ne perturber ni les touches ni l'affichage. -->
-    <TextView
-        android:id="@+id/btn_info"
-        android:layout_width="34dp"
-        android:layout_height="34dp"
-        android:layout_gravity="top|left"
-        android:layout_margin="14dp"
-        android:background="@drawable/circle_info_bg"
-        android:gravity="center"
-        android:text="i"
-        android:textStyle="italic|bold"
-        android:textSize="18sp"
-        android:textColor="@color/key_blue_dark"
-        android:contentDescription="@string/info_button_desc"
-        android:clickable="true"
-        android:focusable="true" />
 
 </FrameLayout>

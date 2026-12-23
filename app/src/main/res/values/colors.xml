@@ -2,12 +2,28 @@
 <resources>
     <color name="white">#FFFFFFFF</color>
     <color name="black">#FF000000</color>
-    <color name="calc_bg">#FFFFFFFF</color>
-    <color name="key_black">#FF000000</color>
-    <color name="key_text_on_black">#FFFFFFFF</color>
-    <color name="key_gray">#FFF2F2F2</color>
-    <color name="display_text">#FF000000</color>
+
+    <!-- Couleurs AYNEHA (mêmes valeurs que le site ayneha.org) -->
+    <color name="ayneha_nuit">#FF0E1A30</color>
+    <color name="ayneha_nav">#FF0A1426</color>
+    <color name="ayneha_panel">#FF16264A</color>
+    <color name="ayneha_trait">#FF2A426C</color>
+    <color name="ayneha_orange">#FFF07C22</color>
+    <color name="ayneha_sable">#FFF5EDDF</color>
+    <color name="ayneha_doux">#FFA8B3C7</color>
+    <color name="ayneha_vert">#FF3E9A72</color>
+    <color name="ayneha_rouge">#FFD9534F</color>
+
+    <!-- Calculatrice (noms gardés pour les fichiers existants, valeurs aux couleurs AYNEHA) -->
+    <color name="calc_bg">#FF0E1A30</color>
+    <color name="key_black">#FFF5EDDF</color>
+    <color name="key_text_on_black">#FFF5EDDF</color>
+    <color name="key_gray">#FF2A426C</color>
+    <color name="display_text">#FFF5EDDF</color>
     <color name="ic_launcher_background">#FFFFFFFF</color>
-    <color name="key_blue_dark">#FF0D2B66</color>
-    <color name="key_orange">#FFFF8A00</color>
+    <color name="key_blue_dark">#FF2A426C</color>
+    <color name="key_orange">#FFF07C22</color>
+    <!-- 1.4.1 : chiffres en noir sur fond clair, signes foncés sur orange -->
+    <color name="key_text_digit">#FF000000</color>
+    <color name="key_text_on_orange">#FF0E1A30</color>
 </resources>

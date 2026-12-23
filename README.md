@@ -1,8 +1,8 @@
-# AYNEHA Calc - Application Android (Kotlin) - version 1.3.0
+# AYNEHA Calc - Application Android (Kotlin) - version 1.4.1
 
 Calculatrice Android entièrement affichée en chiffres AYNEHA, l'écriture de la langue
 songhay. Les nombres se lisent de droite à gauche, avec la virgule AYNEHA pour les décimales.
-Une icône « i » sur l'accueil ouvre la page Confidentialité.
+Trois pages, reliées par une barre en bas : Calculer, Apprendre et À propos.
 
 ## Ouvrir le projet
 
@@ -23,11 +23,28 @@ Une icône « i » sur l'accueil ouvre la page Confidentialité.
 - **Ligne d'expression** au-dessus du résultat, affichée en plus petit.
 - **Affichage RTL** : les chiffres AYNEHA sont inversés par points de code
   (`reversedByCodePoints`) pour se lire de droite à gauche.
-- **Écran Confidentialité** (`PrivacyActivity`) : version, date de mise à jour et
-  contact du développeur.
+- **Page « Apprendre »** : un grand chiffre AYNEHA avec sa valeur en points, les 10 chiffres,
+  le quiz « Quel chiffre est-ce ? » et « Écris un nombre en AYNEHA ».
+- **Page « À propos »** : version, présentation et page Confidentialité.
+- **Mise à jour depuis ayneha.org** : en tirant l'écran vers le bas, sur la page Calculer.
 - **Police AYNEHA** embarquée (`res/font/ayneha_pro.ttf`) : aucune connexion requise
   pour l'afficher.
 - Aucune permission Internet, aucun compte, aucun serveur.
+
+## Version 1.4.1
+
+- Les touches retrouvent leurs propres couleurs : le thème ne les peint plus toutes en orange
+  (`viewInflaterClass` = `AppCompatViewInflater` dans `themes.xml`).
+- Chiffres : fond clair, chiffres en noir. ÷ × − + : fond orange, signes foncés.
+  AC, effacer, %, virgule et = : fond bleu.
+- La place des touches et les calculs ne changent pas.
+- `versionCode` 6 / `versionName` 1.4.1.
+
+## Version 1.4.0
+
+- Couleurs AYNEHA (bleu nuit, orange, sable), pages « Apprendre » et « À propos »,
+  barre de navigation en bas, police Ayneha Pro 4.0.
+- `versionCode` 5 / `versionName` 1.4.0.
 
 ## Version 1.3.0
 
@@ -42,10 +59,12 @@ Une icône « i » sur l'accueil ouvre la page Confidentialité.
 ```
 app/src/main/
 ├── java/com/maigus/aynehacalculator/
-│   ├── MainActivity.kt        calculatrice (saisie, calcul, affichage RTL)
-│   └── PrivacyActivity.kt     page Confidentialité
+│   ├── MainActivity.kt        calculatrice (saisie, calcul, affichage RTL) et pages
+│   ├── ApprendrePage.kt       page « Apprendre »
+│   ├── MiseAJour.kt           mise à jour depuis ayneha.org
+│   └── MiseAJourUi.kt         affichage de la mise à jour
 ├── res/font/ayneha_pro.ttf    police AYNEHA
-├── res/layout/                activity_main.xml, activity_privacy.xml
+├── res/layout/                activity_main.xml, page_apprendre.xml, page_apropos.xml
 ├── res/values/                textes, couleurs, thème
 └── AndroidManifest.xml
 ```

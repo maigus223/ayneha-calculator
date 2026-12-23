@@ -23,11 +23,6 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".PrivacyActivity"
-            android:exported="false"
-            android:screenOrientation="portrait" />
-
         <!-- Mise à jour depuis ayneha.org : donne l'APK téléchargé à l'installateur d'Android -->
         <provider
             android:name="androidx.core.content.FileProvider"
